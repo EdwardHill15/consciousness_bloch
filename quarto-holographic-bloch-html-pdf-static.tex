@@ -1,0 +1,713 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={The Vibrational Holographic Field and Subjective Consciousness: A Resonance Perspective},
+  pdfauthor={Edward F. Hillenaar},
+  pdfkeywords={Vibrational Holographic Field, Resonance, Experience,
+Perception, Bloch Sphere, Qubit State},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{The Vibrational Holographic Field and Subjective Consciousness: A
+Resonance Perspective}
+\author{Edward F. Hillenaar}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The Resonance Theory of Consciousness (RTC) offers a novel framework for
+understanding how subjective experience arises from physical processes,
+specifically through interactions with a Vibrational Holographic Field.
+This article explores RTC, visualizing its key components using Bloch
+sphere representations. We focus on how perception and experience, as
+faculties of consciousness, shape our awareness by collapsing dynamic
+resonance patterns within this field into stable perceptual images. A
+core aspect of our discussion involves the visualization of this
+collapse as a cube within a modulated Bloch sphere, offering a
+quantum-inspired metaphor for the emergence of subjective experience
+from a fundamental vibratory reality. We discuss how this framework
+offers a compelling approach to the Hard Problem of Consciousness.
+\end{abstract}
+
+
+\textbf{keywords}: Vibrational Holographic Field, Resonance, Experience,
+Perception, Bloch Sphere, Qubit State
+
+\subsection{Introduction}\label{introduction}
+
+The ``hard problem of consciousness'' (Chalmers, 1995), concerning how
+subjective experience arises from objective physical processes, persists
+as a central challenge. Traditional, neurocentric models often fall
+short in explaining the integration of perceptual moments into unified
+awareness, or the non-local aspects of consciousness. The Resonance
+Theory of Consciousness (RTC) provides a unique perspective by proposing
+that consciousness emerges not solely from brain activity, but through
+interactions with a foundational Vibrational Holographic Field (Hunt \&
+Schooler, 2019). This field is characterized by dynamic resonance
+patterns that encode potential conscious experiences. In RTC, perception
+and experience act as key faculties of consciousness that shape our
+awareness. This article explores this framework through two primary
+visualizations: a Holographic Vibrational Field on a Bloch Sphere
+(Figure~\ref{fig-holographic_bloch}) and a Collapsed Qubit State
+visualized as a Cube within that Field
+(Figure~\ref{fig-holographic_bloch_collapsed}). The figures will provide
+a better understanding of how both are related and how both figures
+relate to the vibratory field and the collapseness and how that connects
+to solve the hard problem of consciousness.
+
+\subsection{Theory: The Vibrational Holographic Field and Faculties of
+Consciousness}\label{theory-the-vibrational-holographic-field-and-faculties-of-consciousness}
+
+Central to RTC is the concept of a Vibrational Holographic Field (VHF)
+as the fundamental ontological reality. This field possesses an
+intrinsic internal order that is linked to consciousness (Hunt \&
+Schooler, 2019). Drawing from holographic principles, the VHF is
+dynamic, oscillatory, and encodes information about the whole within
+each part (Pribram, 1991). The vibratory part and the intrinsic order
+are the most important, providing both sides of the field in action.
+Within this field, RTC identifies two key faculties of consciousness:
+perception and experience.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{vibrational_bloch.png}}
+
+}
+
+\caption{\label{fig-holographic_bloch}Holographic Vibrational Field on
+Bloch Sphere}
+
+\end{figure}%
+
+The Holographic Vibrational Field in a Bloch Sphere
+(Figure~\ref{fig-holographic_bloch}) provides a visualization of the
+VHF, the foundation of this approach to consciousness.
+
+\begin{itemize}
+\tightlist
+\item
+  The \textbf{Sphere Itself}: The Bloch sphere symbolizes the VHF, the
+  fundamental substrate of reality, in which all state possibillities
+  occur.
+\item
+  \textbf{Surface Oscillations and Modulations}: It helps to visualize
+  the dynamic and continuous vibratory patterns that operate in the VHF.
+\end{itemize}
+
+\paragraph{\texorpdfstring{\emph{Perception: Collapsing Resonance into
+Static
+Images}}{Perception: Collapsing Resonance into Static Images}}\label{perception-collapsing-resonance-into-static-images}
+
+In RTC, perception functions to collapse dynamic resonance wave patterns
+within the VHF into static images.
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{holographic_bloch_collapse.png}}
+
+}
+
+\caption{\label{fig-holographic_bloch_collapsed}Holographic Vibrational
+Field with Collapsed Qubit State (Cube)}
+
+\end{figure}%
+
+\subsubsection{The Faculties of Subjective Consciousness and ``The
+Collapse''}\label{the-faculties-of-subjective-consciousness-and-the-collapse}
+
+The Faculties of Subjective Consciousness and the Qubit State shows the
+important collapsing aspect, in which, it helps transforms a dynamic
+state to a static one, helping the transition from physical to the
+qualia of the mind and helping to address the hard problem of
+consciousness. This will be visualized in
+Figure~\ref{fig-holographic_bloch_collapsed}.
+
+Therefore, the 2 figures must be understood as follows: one represents
+the Vibration and wave dynamics, in all it's possibilities, and the
+other how is transforms that state to what we consciously can
+understand.
+
+\subsection{Discussion: RTC and the Hard
+Problem}\label{discussion-rtc-and-the-hard-problem}
+
+The RTC, as visualized through the Bloch sphere models, offers a
+compelling approach to the hard problem of consciousness, which is
+fundamentally about explaining how physical processes give rise to
+subjective experience.
+
+\begin{itemize}
+\item
+  \textbf{Qualia and the VHF}: RTC locates the basis for qualia directly
+  within the Vibrational Holographic Field (VHF) and its inherent
+  internal order. The dynamic activity and structure of the VHF are not
+  merely physical phenomena, but are intrinsically linked to potential
+  conscious experiences (Hunt \& Schooler, 2019). The modulations and
+  oscillations within the sphere visualized in
+  Figure~\ref{fig-holographic_bloch} can be interpreted as encoding a
+  range of potential qualia. Thus, qualia aren't merely emergent but are
+  inherent aspects of the VHF itself.
+\item
+  \textbf{The Explanatory Gap and the Collapse of Perception}: The
+  traditional ``explanatory gap'' refers to the difficulty in logically
+  deducing subjective experience from objective physical facts. RTC
+  addresses this gap by emphasizing the role of \emph{perception} in
+  transforming the VHF's dynamic vibrational patterns into stable,
+  consciously accessible forms. Perception collapses these dynamic
+  resonance patterns into static images---immediate and localized
+  representations of reality. This process is visualized in
+  Figure~\ref{fig-holographic_bloch_collapsed}, where the cube
+  symbolizes a collapsed quantum state -- a definite perceptual object
+  emerging from a field of possibilities. Thus, subjective experience
+  arises from the collapsing of the vibratory field.
+\item
+  \textbf{The Role of Experience in Creating Integration}: The
+  experience is understood as to the continuous integration of a
+  cohesive awareness. It may be related to the brain's ability to create
+  a ``global workspace'' (Baars, 2005). The integration of this internal
+  order suggests a connection that brings about that specific
+  experience. The integration of those vibratory states, therefore, is
+  how we experience existence.
+\item
+  \textbf{Transcending Materialism}: RTC challenges purely materialistic
+  views by suggesting that consciousness isn't simply an emergent
+  epiphenomenon of neural processing, but that consciousness has a
+  fundamental place in the cosmos, thus providing a dualistic view of
+  mind and consciousness: the material and the vibratory aspect.
+\end{itemize}
+
+\subsection{Conclusion}\label{conclusion}
+
+The Resonance Theory of Consciousness (RTC), through visualizations such
+as the Holographic Vibrational Field and the Collapsed Qubit State on
+the Bloch Sphere, provides a framework that allows a connection with
+subjective conscious. Through emphasizing the role of the faculties of
+experience and perception in shaping our awareness RTC offers a
+compelling new approach to the hard problem by. As the study and
+theorizing go further, this provides new avenues for understanding the
+relationship between the physical world and subjective experience.
+
+Future research efforts should be directed towards developing methods
+for validating the existence and properties of the Vibrational
+Holographic Field. A key focus should be the creation of detailed
+mathematical models that describe how the brain-generated
+electromagnetic fields interact with it. These efforts may bring us
+closer to a better integrated understanding of consciousness, by the
+continuous probing and evolving process of the research.
+
+\subsection{References}\label{references}
+
+Baars, B. J. (2005). Global workspace theory of consciousness: Toward a
+cognitive neuroscience of human uniqueness. \emph{Progress in Brain
+Research}, \emph{150}, 45-53.
+
+Chalmers, D. J. (1995). Facing up to the problem of consciousness.
+\emph{Journal of Consciousness Studies}, \emph{2}(3), 200-219.
+
+Hameroff, S., \& Penrose, R. (2014). Consciousness in the universe: A
+review of the `Orch OR' theory. \emph{Physics of Life Reviews},
+\emph{11}(1), 39--78. \url{https://doi.org/10.1016/j.plrev.2013.08.002}
+
+Hunt, T., \& Schooler, J. (2019). The easy part of the hard problem: A
+resonance theory of consciousness. \emph{Journal of Consciousness
+Studies}, \emph{26}(1-2), 8-51.
+
+McFadden, J. (2020). Integrating information in the brain's EM field:
+The cemi field theory of consciousness. \emph{Neuroscience of
+Consciousness}, \emph{2020}(1), niaa016.
+\url{https://doi.org/10.1093/nc/niaa016}
+
+Northoff, G. (2016). \emph{Minding the brain: A guide to neuroscience
+and the mind}. Springer.
+
+Pribram, K. H. (1991). \emph{Brain and perception: Holonomy and
+structure in figural processing}. Lawrence Erlbaum Associates.
+
+Tononi, G. (2008). Consciousness as integrated information: a
+provisional manifesto. \emph{Biological Bulletin}, \emph{215}(3),
+216-242.
+
+\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-AbeMasaoux26Ives1990}
+Abe, Masao \& Ives, C. (Translators). (1990). \emph{{Kitar{õ} Nishida:
+An Inquiry into the Good}}. Yale University Press.
+
+\bibitem[\citeproctext]{ref-Abrol2023}
+Abrol, M. (2023). {Mapping the notions of the self and the world in the
+works of Henri Bergson and Nishida Kitarō}. \emph{Bergsoniana},
+\emph{3}(July 2023). \url{https://doi.org/10.4000/bergsoniana.1204}
+
+\bibitem[\citeproctext]{ref-Albarracin2023}
+Albarracin, M., Pitliya, R. J., Ramstead, M. J. D., \& Yoshimi, J.
+(2023). {Mapping Husserlian Phenomenology onto~Active Inference}.
+\emph{Communications in Computer and Information Science}, \emph{1721
+CCIS}, 99--111. \url{https://doi.org/10.1007/978-3-031-28719-0_7}
+
+\bibitem[\citeproctext]{ref-Bagby2021}
+Bagby, J. R. (2021). {Reconstructing Bergson's Critique of Intensive
+Magnitude}. \emph{Journal of the British Society for Phenomenology},
+\emph{52}(1), 80--94.
+\url{https://doi.org/10.1080/00071773.2020.1806688}
+
+\bibitem[\citeproctext]{ref-Bergson1910a}
+Bergson, H. (1910b). \emph{{Time and Free Will: An Essay on the
+Immediate Data of Consciousness}}. George Allen \& Unwin LTD.
+
+\bibitem[\citeproctext]{ref-Bergson1910}
+Bergson, H. (1910a). \emph{{Time and Free Will: An Essay on the
+Immediate Data of Consciousness}}. Pantianos Classics.
+
+\bibitem[\citeproctext]{ref-Bergson1911}
+Bergson, H. (1911). \emph{{Matter and Memory}}. George Allen \& Unwin
+LTD.
+
+\bibitem[\citeproctext]{ref-Bergson1922a}
+Bergson, H. (1922a). \emph{{Creative Evolution}}. Macmillan; Co.
+
+\bibitem[\citeproctext]{ref-Bergson1922}
+Bergson, H. (1922b). \emph{{Duration and simultaneity: with reference to
+Einstein's theory}}. The Bobbs-Merrill Company, INC.
+
+\bibitem[\citeproctext]{ref-Bergson1991}
+Bergson, H. (1991). \emph{{Matter and Memory}}. Zone Books.
+
+\bibitem[\citeproctext]{ref-Bergson1999}
+Bergson, H. (1999). \emph{{Duration and Simultaneity. Bergson and the
+Einsteinian Universe}}. Clinamen Press.
+
+\bibitem[\citeproctext]{ref-Bond2007}
+Bond, R. J., \& Keane, W. J. (2007). \emph{{An Introduction to Abstract
+Mathematics}}. Waveland Press, INC.
+\url{http://scioteca.caf.com/bitstream/handle/123456789/1091/RED2017-Eng-8ene.pdf?sequence=12&isAllowed=y\%0Ahttp://dx.doi.org/10.1016/j.regsciurbeco.2008.06.005\%0Ahttps://www.researchgate.net/publication/305320484_SISTEM_PEMBETUNGAN_TERPUSAT_STRATEGI_MELESTARI}
+
+\bibitem[\citeproctext]{ref-Brough1972}
+Brough, J. (1972). \emph{{The emergence of an absolute consciousness in
+Husserl's early writings on time-consciousness}}. Georgetown University.
+\url{https://doi.org/10.1007/BF01248638}
+
+\bibitem[\citeproctext]{ref-Bunnag2017}
+Bunnag, A. (2017). \emph{{Buddhist Causality and Henri Bergson's
+'Duration': A Defense from Theravada Buddhist Viewpoint}}.
+\url{https://doi.org/10.2139/ssrn.3097160}
+
+\bibitem[\citeproctext]{ref-Bunnag2019}
+Bunnag, A. (2019). {The concept of time in philosophy: A comparative
+study between Theravada Buddhist and Henri Bergson's concept of time
+from Thai philosophers' perspectives}. \emph{Kasetsart Journal of Social
+Sciences}, \emph{40}(1), 179--185.
+\url{https://doi.org/10.1016/j.kjss.2017.07.007}
+
+\bibitem[\citeproctext]{ref-Campo2023}
+Campo, A. (2023). {Henri Bergson's complete mysticism and Kitaro
+Nishida's energetism: a case of common intuition}. \emph{Bergsoniana},
+\emph{3}(July 2023). \url{https://doi.org/10.4000/bergsoniana.1316}
+
+\bibitem[\citeproctext]{ref-Dolciani1965}
+Dolciani, Berman, \& Freilich. (1965). \emph{{Modern Algebra: Structure
+and Method. Nook 1}}. Houghton Miffin.
+
+\bibitem[\citeproctext]{ref-Freiwald2014}
+Freiwald, R. C. (2014). \emph{{Introduction to Set Theory and
+Topology}}. Washington University. \url{https://doi.org/10.2307/3613583}
+
+\bibitem[\citeproctext]{ref-Fujita2013}
+Fujita, M. (2013). {On the idea of ` basho' in the philosophy of Kitarō
+Nishida}. \emph{Ethos: Quarterly of the John Paul II Institute at the
+Catholic University of Lublin and the John Paul II Foundation},
+\emph{4}(104), 65--77.
+
+\bibitem[\citeproctext]{ref-Gelunas2001}
+Gelūnas, A. (2001). {{``Pure Experience''} and the Problem of Order in
+the Early Philosophy of Nishida Kitarō}. \emph{Acta Orientalia
+Vilnensia}, \emph{2}(1990).
+\url{https://doi.org/10.15388/aov.2001.18347}
+
+\bibitem[\citeproctext]{ref-Hammack2018}
+Hammack, R. (2018). \emph{{Book of Proof (3rd edition)}}. Richard
+Hammack.
+
+\bibitem[\citeproctext]{ref-Higaki2020}
+Higaki, T., \& Aames, J. (Translator). (2020). \emph{{Nishida Kitar{õ}'s
+Philosophy of Life}}. Mimesis International.
+
+\bibitem[\citeproctext]{ref-Kitaro2012}
+Kitaro, N. (2012). {The unsolved issue of consciousness}.
+\emph{Philosophy East and West}, \emph{62}(1), 44--59.
+\url{https://doi.org/10.1353/pew.2012.0013}
+
+\bibitem[\citeproctext]{ref-Kitaro1987}
+Kitaro, N., Viglielmo, V. H. (Translator)., Takeuchi Toshinori
+(Translator), \& O'Leary, J. S. (Translator). (1987). \emph{{Intuition
+and Reflection in Self-Consciousness}}. State University of New York
+Press.
+
+\bibitem[\citeproctext]{ref-Kitaro2020}
+Kitarõ, N., Viglielmo, Y. H. with T. Y., \& (Translators), J. S. O.
+(2020). \emph{{Intuition and Reflection in Self-Consciousness.}}
+Chisokud{õ} Publications.
+
+\bibitem[\citeproctext]{ref-Kleiner2020}
+Kleiner, J. (2020a). {Mathematical models of consciousness}.
+\emph{Entropy}, \emph{22}(6). \url{https://doi.org/10.3390/E22060609}
+
+\bibitem[\citeproctext]{ref-Kleiner2020a}
+Kleiner, J. (2020b). {Mathematical models of consciousness}.
+\emph{Entropy}, \emph{22}(6). \url{https://doi.org/10.3390/E22060609}
+
+\bibitem[\citeproctext]{ref-Kleiner2024}
+Kleiner, J., \& Ludwig, T. (2024). {What is a mathematical structure of
+conscious experience?} \emph{Synthese}, \emph{203}(3), 1--24.
+\url{https://doi.org/10.1007/s11229-024-04503-4}
+
+\bibitem[\citeproctext]{ref-Kraus1998}
+Kraus, E. M. (1998). \emph{{The Metaphysics of Experience: A Companion
+to Whitehead's Process and Reality American Philosophy Series,
+1073-2764}}. Fordham University Press.
+
+\bibitem[\citeproctext]{ref-Krummel2012}
+Krummel, J. W. M., \& Nagatomo, S. (Translators). (2012). \emph{{Place
+\& Dialect: Two Essays by Nishida Kitaro}} (Vol. 11). Oxford University
+Press. \url{https://arxiv.org/abs/arXiv:1011.1669v3}
+
+\bibitem[\citeproctext]{ref-Lundy2018}
+Lundy, C. (2018). {Bergson's Method of Problematisation and the Pursuit
+of Metaphysical Precision}. \emph{Angelaki}, \emph{23}(3), 31--44.
+
+\bibitem[\citeproctext]{ref-Massey2015}
+Massey, H. (2015). \emph{{The Origin of Time: Heidegger and Bergson}}.
+SUNY Press.
+\url{https://revistas.ufrj.br/index.php/rce/article/download/1659/1508\%0Ahttp://hipatiapress.com/hpjournals/index.php/qre/article/view/1348\%5Cnhttp://www.tandfonline.com/doi/abs/10.1080/09500799708666915\%5Cnhttps://mckinseyonsociety.com/downloads/reports/Educa}
+
+\bibitem[\citeproctext]{ref-MEMORY2020a}
+MEMORY, P. (2020a). \emph{{Henri Bergson: Time and Free Will (chapter by
+chapter guide pt. 1)}}.
+\url{https://www.youtube.com/watch?v=fyM89tnW1Uk}
+
+\bibitem[\citeproctext]{ref-MEMORY2020}
+MEMORY, P. (2020b). \emph{{Henri Bergson: Time and Free Will (chapter by
+chapter guide pt. 2)}}.
+\url{https://www.youtube.com/watch?v=VMpuee3LLvw}
+
+\bibitem[\citeproctext]{ref-MEMORY2020b}
+MEMORY, P. (2020c). \emph{{Henri Bergson: Time and Free Will (chapter by
+chapter guide pt.3, final video)}}.
+\url{https://www.youtube.com/watch?v=cdqKV1C43f0}
+
+\bibitem[\citeproctext]{ref-MEMORY2021}
+MEMORY, P. (2021). \emph{{Intro to Matter and Memory: Henri Bergson's
+Theory of the External Image}}.
+\url{https://www.youtube.com/watch?v=OLmvc6p5CB4&t=72s}
+
+\bibitem[\citeproctext]{ref-Millspaugh2018}
+Millspaugh, R. P. (2018). {Elementary Set Theory}. \emph{Open
+Educational Resources}, \emph{7}. \url{https://doi.org/10.31356/oers007}
+
+\bibitem[\citeproctext]{ref-Miranker2009}
+Miranker, W. L., \& Zuckerman, G. J. (2009). {Mathematical foundations
+of consciousness}. \emph{Journal of Applied Logic}, \emph{7}(4),
+421--440. \url{https://doi.org/10.1016/j.jal.2008.05.002}
+
+\bibitem[\citeproctext]{ref-Nishida1987a}
+Nishida, K. (1987). {The Logic of Topos and the Religious Worldview}.
+\emph{The Eastern Buddhist}, \emph{20}(2), 93--96.
+
+\bibitem[\citeproctext]{ref-Nishida1987}
+Nishida, K., \& Dilworth, D. A. (Translator). (1987). \emph{{Last
+Writings: Nothingness and the Religious Worldview}}. University of
+Hawaii Press.
+\url{http://www.amazon.com/Last-Writings-Nothingness-Religious-Worldview/dp/0824815548\%3FSubscriptionId\%3D0NM5T5X751JWT17C4GG2\%26tag\%3Dsonnysoftware\%26linkCode\%3Dxm2\%26camp\%3D2025\%26creative\%3D165953\%26creativeASIN\%3D0824815548}
+
+\bibitem[\citeproctext]{ref-Rahim2014}
+Rahim, F. A. (2014). \emph{{Axioms of Set Theory and Equivalents of
+Axiom of Choice}}.
+
+\bibitem[\citeproctext]{ref-Resende2022}
+Resende, P. (2022). \emph{{Qualia as physical measurements: a
+mathematical model of qualia and pure concepts}}. 1--20.
+\url{http://arxiv.org/abs/2203.10602}
+
+\bibitem[\citeproctext]{ref-Robbins2000}
+Robbins, S. E. (2000). {Bergson, perception and Gibson}. \emph{Journal
+of Consciousness Studies}, \emph{7}(5), 23--45.
+
+\bibitem[\citeproctext]{ref-Robbins2006a}
+Robbins, S. E. (2006). {On the Possibility of Direct Memory}. In
+\emph{In v.w. Fallio (ed.) new developments in consciousness research}
+(pp. 1--64). Nova Science.
+
+\bibitem[\citeproctext]{ref-Robbins2011}
+Robbins, S. E. (2011). {On the possibility of direct memory}.
+\emph{Perspectives in Psychiatry Research}, \emph{2000}, 77--140.
+
+\bibitem[\citeproctext]{ref-Robbins2013}
+Robbins, S. E. (2013). {Form, Qualia and time: The hard problem
+reformed}. \emph{Mind and Matter}, \emph{11}(2), 153--181.
+
+\bibitem[\citeproctext]{ref-Robbins2015}
+Robbins, S. E. (2015). \emph{{Bergson, Gibson and the Image of the
+External World}} (pp. 1--23). Fidelity Information Services.
+
+\bibitem[\citeproctext]{ref-Robbins2017d}
+Robbins, S. E. (2017a). \emph{{Bergson's Holographic Theory - 1 - The
+image of the external world Title}}.
+\url{https://www.youtube.com/watch?v=RtuxTXEhj3A}
+
+\bibitem[\citeproctext]{ref-Robbins2017g}
+Robbins, S. E. (2017b). \emph{{Bergson's Holographic Theory - 2 - J. J.
+Gibson, invariance, events}}.
+\url{https://www.youtube.com/watch?v=EascxD6coJk}
+
+\bibitem[\citeproctext]{ref-Robbins2017c}
+Robbins, S. E. (2017c). \emph{{Bergson's Holographic Theory - 3 - Time,
+scales, subject and object}}.
+\url{https://www.youtube.com/watch?v=0326lMlhmf0}
+
+\bibitem[\citeproctext]{ref-Robbins2017f}
+Robbins, S. E. (2017d). \emph{{Bergson's Holographic Theory - 4 -
+memory, 4d being, recall}}.
+\url{https://www.youtube.com/watch?v=Q5ajYxeBZn8}
+
+\bibitem[\citeproctext]{ref-Robbins2020a}
+Robbins, S. E. (2020). {Is Experience Stored in the Brain? A Current
+Model of Memory and the Temporal Metaphysic of Bergson}.
+\emph{Axiomathes}, 1--9.
+https://doi.org/\url{https://doi.org/10.1007/s10516-020-09483-x}
+
+\bibitem[\citeproctext]{ref-Robbins2023b}
+Robbins, S. E. (2023). {Gibson and Time: The Temporal Framework of
+Direct Perception}. \emph{Ecological Psychology}, \emph{February}.
+\url{https://doi.org/10.1080/10407413.2023.2170234}
+
+\bibitem[\citeproctext]{ref-RobertSchinzingerTranslator1958}
+Robert Schinzinger (Translator). (1958). \emph{{Kitaro Nishida
+Intelligibility and the Philosophy of Nothingness: Three Philosophical
+Essays}}. East-West Center Press.
+\url{http://scioteca.caf.com/bitstream/handle/123456789/1091/RED2017-Eng-8ene.pdf?sequence=12&isAllowed=y\%0Ahttp://dx.doi.org/10.1016/j.regsciurbeco.2008.06.005\%0Ahttps://www.researchgate.net/publication/305320484_SISTEM_PEMBETUNGAN_TERPUSAT_STRATEGI_MELESTARI}
+
+\bibitem[\citeproctext]{ref-Shibata}
+Shibata, M. (n.d.). \emph{{The Diary of a Zen Layman: The Philosopher
+Nishida Kitarō}}.
+
+\bibitem[\citeproctext]{ref-Signorelli2021}
+Signorelli, C. M., Wang, Q., \& Khan, I. (2021). {A compositional model
+of consciousness based on consciousness-only}. \emph{Entropy},
+\emph{23}(3), 1--18. \url{https://doi.org/10.3390/e23030308}
+
+\bibitem[\citeproctext]{ref-StanfordEncyclopediaofPhilosophy2024}
+Stanford Encyclopedia of Philosophy. (2024). \emph{{Nishida Kitarō}}.
+\url{https://plato.stanford.edu/entries/nishida-kitaro/}
+
+\bibitem[\citeproctext]{ref-Tornquist2023}
+Törnquist, A., \& Mammen, J. (2023). {Set Theory and A Model of the Mind
+in Psychology}. \emph{Review of Symbolic Logic}, \emph{16}(4),
+1233--1259. \url{https://doi.org/10.1017/S1755020322000107}
+
+\bibitem[\citeproctext]{ref-Vermeiren2021}
+Vermeiren, F. (2021). {Bergson and Intensive Magnitude: Dismantling His
+Critique}. \emph{Journal of the British Society for Phenomenology},
+\emph{52}(1), 66--79.
+\url{https://doi.org/10.1080/00071773.2020.1754131}
+
+\bibitem[\citeproctext]{ref-Vermeiren2022}
+Vermeiren, F. (2022). {Bergson and the Kantian Concept of Intensive
+Magnitude}. \emph{Journal of the British Society for Phenomenology},
+\emph{53}(1), 91--104.
+\url{https://doi.org/10.1080/00071773.2021.1910854}
+
+\bibitem[\citeproctext]{ref-Whitehead1926}
+Whitehead, A. N. (1926). \emph{{Science and the Modern World}}.
+Cambridge University Press.
+\url{https://doi.org/10.1017/CBO9781107415324.004}
+
+\bibitem[\citeproctext]{ref-Whitehead1929}
+Whitehead, A. N. (1929). \emph{{Process and Reality. An Essay in
+Cosmology. Giffors Lectures Delivered in the University of Edinburgh
+During the Session 1927-28}}. Macmillan Publishing Co., Inc.
+
+\end{CSLReferences}
+
+
+
+
+\end{document}

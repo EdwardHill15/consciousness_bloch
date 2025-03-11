@@ -1,0 +1,606 @@
+---
+title: "Quantum Computing Superposition"
+date: last-modified
+author:
+  - name: Edward F. Hillenaar
+    acknowledgements: | 
+      The authors gratefully acknowledge _please remember to list all relevant funding sources in the non-anonymized (unblinded) version_.
+    affiliations:
+      - name: Total Health Foundation
+        department: "Philosophy | Psychology | Research"
+abstract: |
+  This is the abstract of the paper.
+keywords: "Keywords: Quantum Computers, superposition, qubit"
+
+format:
+  pdf:
+    documentclass: article
+    keep-tex: true  # Retain intermediate .tex file for debugging
+    number-sections: true  # Enable section numbering
+    number-depth: 3  # Controls depth of numbering
+  html:
+    mathjax: true
+    number-sections: true  # Enables numbered equations in HTML
+  docx:
+    reference-doc: custom-reference.docx # Optional Word template for customization
+project:
+  tex-engine: xelatex
+bibliography: superposition.bib
+csl: apa.csl
+nocite: |
+  @*
+---
+
+# **Introduction to Quantum Computing**
+
+Quantum Computing is a Cutting edge field that uses principles of quantum mechanics to process information in ways that classical computers cannot. In a classical computer like the one you are probably watching this on, information is stored in bits which are either zero or one, but in Quantum Computing, we use quantum bits also called qubits. These quits have some mind-blowing properties. One of these properties is superposition. Superposition is what we are focusing on here.
+
+## **What is a Qubit?**
+
+Qubit, unlike a classical bit that is either zero or one, a qubit can be in a state that's a mix of zero and one at the same time. So, this ability to exist in multiple states simultaneously is called superposition, and this is one of the superpowers that makes quantum computers so powerful.
+
+## **Superposition Analogy**
+
+To understand superosition more clearly, imagine a spinning coin. When it's in the air, it's not just heads or just Tails; it's kind of both until it lands. Similarly, a qubit in a superposition isn't committed to being zero or one until we measure it. Once we do, it lands on one state or the other. So, it is this flexibility that lets quantum computers explore many possibilities at once.
+
+## **Mathematical Representation**
+
+A qubit's state is generally represented as:
+
+\begin{equation}
+|\psi\rangle = \alpha |0\rangle + \beta |1\rangle
+\end{equation}
+
+where $\alpha$ and $\beta$ are complex numbers that satisfy the normalization condition:
+
+\begin{equation}
+|\alpha|^2 + |\beta|^2 = 1
+\end{equation}
+
+## **Meaning in Quantum Computing Notation (Dirac Notation)**
+
+In quantum computing, the vertical bar $|$ and greater-than $>$ symbols are part of Dirac notation (also called bra-ket notation), which is used to describe quantum states.
+
+A ket represents a column vector (a quantum state):
+
+\begin{equation}
+∣ψ⟩
+\end{equation}
+
+This means the quantum state $\psi$.
+
+Examples:
+
+\begin{equation}
+∣0⟩,∣1⟩
+\end{equation}
+
+$|0\rangle$ represents the basis state corresponding to the 0 state. $|1\rangle$ represents the basis state corresponding to the 1 state. A bra represents a row vector:
+
+\begin{equation}
+⟨ψ∣
+\end{equation}
+
+Together, bra-ket notation is used for inner products:
+
+\begin{equation}
+⟨ϕ∣ψ⟩
+\end{equation}
+
+This represents the probability amplitude of measuring one quantum state in another.
+
+In quantum mechanics we where you have this straight line zero and greater than symbol that represents a ket-vector or a state vector and it describes quantum system in its ground state. So, zero represents state where the qubit is in zero state, while one represents the state where the qubit is in one state. Also zero is usually referred to as the ground state or the initial state of a quantum system. So, these zero and one are the basic states, just like heads and tails, and alpha and beta are the numbers, specifically, they are actually complex numbers. And it tells us how much of each state is in the mix. Note that they follow a rule that the square of their magnitudes must add up to one:
+
+rule:
+
+\begin{equation}
+|\alpha|^2 + |\beta|^2 = 1
+\end{equation}
+
+which means that if you take the absolute value of alpha square plus the absolute value of beta square, then that should give you one. So, the squares basically represent probabilities that we are going to soon visualize.
+
+# **Measurement and Probabilities**
+
+When we measure a qubit, it collapses to either ket-zero with the probability of absolute alpha square, or ket-1, with the probability of absolute beta square.
+
+In equational terms: $|0>$ with a probability of $|\alpha|^2$, or $|1>$ with a probability of $|\beta|^2$.
+
+For example, if alpha and beta are both 1, divided square root of 2, the qubit has 50% chance of being zero and 50% chance of being 1. So, let's see this in action with R.
+
+## **Visualization 1: Bar Plot of Probabilities**
+
+So, first we'll create a simple bar plot in R to show these measurement probabilities. Now suppose our qubit is in such a state that both alpha and beta are 1 divided by square root of two 
+
+\begin{equation}
+\frac{1}{\sqrt{2}} |0\rangle + \frac{1}{\sqrt{2}} |1\rangle
+\end{equation}
+
+So, what we'll do is; we'll make use of a library called ggplot and then we'll specify alpha and beta. 
+
+```{r}
+#| label: bar-plot-superposition
+#| message: false
+#| warning: false
+#| code-fold: true
+#| fig-cap: "Visualization 1: Bar Plot of Probabilities in Superposition"
+#| out-width: "100%" 
+library(ggplot2)
+
+# Amplitudes
+alpha <- 1/sqrt(2)
+beta <- 1/sqrt(2)
+
+# probabilities
+p0 <- abs(alpha)^2
+p1 <- abs(beta)^2
+
+# Data Frame
+
+df <- data.frame(state = c("|0>", "|1>"),
+                 probability = c(p0, p1))
+
+# Bar Plot
+ggplot(df, aes(x=state, y=probability)) +
+  geom_bar(stat = "identity", fill = c('blue', 'red')) +
+  ylim(0,1) +
+  ggtitle("Measurement Probabilities") +
+  xlab("Qubit State") +
+  ylab("Probability")
+
+```
+
+When you run this code, you will see a bar plot with two bars each at 0.5
+showing that this qubit is perfectly balanced between 0 and 1. 
+Note that superposition is more than just probabilities, because it also involves
+something called **Phases**. So, that brings us to our next visualization called
+Bloch Sphere
+
+## **The Bloch Sphere in R**
+
+In order to fully capture qubit's state, including its phases, we use visualization called Bloch Sphere. So, you can visualize a 3D sphere where the North Pole is ket-0 and South Pole is Ket-1. And points on the equator represent superpositions, with equal probabilities, like our example, but with different phases that affect how qubits interfere with each other. So, this Bloch Sphere is the ultimate way to visualize a qubit. 
+
+So, let's plot this in R, and for this we need a library called `plotly`. 
+
+
+## ***Visualization 2: Bloch Sphere with R***
+
+```{r}
+#| label: Bloch_Sphere
+#| message: false
+#| warning: false
+#| code-fold: true
+#| fig-cap: "Visualization 2: Bloch Sphere for visualizing Qubits"
+#| out-width: "100%" 
+library(plotly)
+
+# Points on sphere
+theta <- seq(0, 2*pi, length.out = 100)
+phi <- seq(0,pi, length.out = 100)
+grid <- expand.grid(theta = theta, phi = phi)
+x <- sin(grid$phi) * cos(grid$theta)
+y <- sin(grid$phi) * sin(grid$theta)
+z <- cos(grid$phi)
+
+# initialize
+
+fig <- plot_ly() |> 
+  add_trace(x=x, y=y, z=z, type = "scatter3d", mode = "markers",
+            marker = list(size = 1, color = 'gray', opacity = 0.1)) |> 
+  add_trace(x = c(0,1), y = c(0,0), z = c(0,0), type = "scatter3d",
+            mode = 'lines', line = list(color = 'red', width = 4)) |> 
+  add_trace(x = c(0,0), y = c(0,1), z = c(0,0), type = "scatter3d",
+            mode = 'lines', line = list(color = 'green', width = 4)) |>
+  add_trace(x = c(0,0), y = c(0,0), z = c(0,1), type = "scatter3d",
+            mode = 'lines', line = list(color = 'green', width = 4))
+
+# Define Qubit States
+states <- list(
+  list(name = "|0>", theta = 0, phi = 0), # North Pole of the Bloch Sphere
+  list(name = "|1>", theta = pi, phi = 0), # South Pole
+  list(name = "|+>", theta = pi/2, phi = 0), # equator +x-axis
+  list(name = "|->", theta = pi/2, phi = pi) # equator -x-axis
+)
+
+# State vectors and labels
+for (state in states) {
+  theta <- state$theta
+  phi <- state$phi
+  x <- sin(theta) * cos(phi)
+  y <- sin(theta) * sin(phi)
+  z <- cos(theta)
+  fig <- fig |> 
+    add_trace(x = c(0,x), y = c(0,y), z = c(0,z),
+              type = "scatter3d", mode = 'lines',
+              line = list(color = "black", width = 4)) |> 
+    add_trace(x=x, y=y, z=z, type = "scatter3d", mode = 'text',
+              text = state$name, textposition = "top center")
+}
+
+# Layout for cube-shaped view
+fig <- fig |> layout(scene = list(aspectmode = "cube",
+                                  xaxis = list(range = c(-1,1)),
+                                  yaxis = list(range = c(-1, 1)),
+                                  zaxis = list(range = c(-1,1))))
+
+# Plot the cube
+fig
+```
+
+# **Conclusion**
+
+Superposition is what lets Qubits be more than just zeros or ones. It is the foundation of quantum computing's power and by visualizing it
+with tools like bar plots and Bloch Sphere, we can start to grasp or
+understand these strange quantum states. In this article we have used R programming to bring these concepts to life, making quantum computing a bit less mysterious. 
+
+```{r}
+#| label: RTC_Bloch_Sphere_Collapsed_Sphere
+#| message: false
+#| warning: false
+#| code-fold: true
+#| fig-cap: "Visualization: RTC Model showing the Mind's Collapsed State as a Sphere inside the Bloch Sphere"
+#| out-width: "100%" 
+library(plotly)
+
+# Points on Bloch sphere
+theta <- seq(0, 2*pi, length.out = 100)
+phi <- seq(0,pi, length.out = 100)
+grid <- expand.grid(theta = theta, phi = phi)
+x <- sin(grid$phi) * cos(grid$theta)
+y <- sin(grid$phi) * sin(grid$theta)
+z <- cos(grid$phi)
+
+# Initialize the Bloch Sphere figure
+fig <- plot_ly() |> 
+  add_trace(x=x, y=y, z=z, type = "scatter3d", mode = "markers",
+            marker = list(size = 1, color = 'gray', opacity = 0.1)) |> 
+  add_trace(x = c(0,1), y = c(0,0), z = c(0,0), type = "scatter3d",
+            mode = 'lines', line = list(color = 'red', width = 4)) |> 
+  add_trace(x = c(0,0), y = c(0,1), z = c(0,0), type = "scatter3d",
+            mode = 'lines', line = list(color = 'green', width = 4)) |>
+  add_trace(x = c(0,0), y = c(0,0), z = c(0,1), type = "scatter3d",
+            mode = 'lines', line = list(color = 'blue', width = 4))
+
+# Define the Superposition State (before collapse)
+superposition_state <- list(
+  name = "Superposition State",
+  theta = pi/4,  # Arbitrary angle for superposition
+  phi = pi/3
+)
+
+# For superposition, the components are (cos(a)|0⟩ + sin(b)|1⟩)
+theta <- superposition_state$theta
+phi <- superposition_state$phi
+x <- sin(theta) * cos(phi)
+y <- sin(theta) * sin(phi)
+z <- cos(theta)
+
+# Add superposition state vector
+fig <- fig |> 
+  add_trace(x = c(0,x), y = c(0,y), z = c(0,z), 
+            type = "scatter3d", mode = 'lines', 
+            line = list(color = "black", width = 6)) |> 
+  add_trace(x = x, y = y, z = z, type = "scatter3d", mode = 'text',
+            text = superposition_state$name, textposition = "top center")
+
+# Define the collapsed state as a sphere inside the Bloch Sphere
+# Create a sphere inside the Bloch sphere (collapsed state)
+u <- seq(0, 2*pi, length.out = 100)
+v <- seq(0, pi, length.out = 100)
+x_sphere <- 0.5 * outer(cos(u), sin(v))
+y_sphere <- 0.5 * outer(sin(u), sin(v))
+z_sphere <- 0.5 * outer(rep(1, length(u)), cos(v))
+
+# Add the sphere to represent the collapsed state (realized state)
+fig <- fig |> 
+  add_trace(x = c(x_sphere), y = c(y_sphere), z = c(z_sphere),
+            type = "scatter3d", mode = 'lines', line = list(color = 'orange', width = 4))
+
+# Layout for 3D visualization
+fig <- fig |> layout(scene = list(aspectmode = "cube",
+                                  xaxis = list(range = c(-1,1)),
+                                  yaxis = list(range = c(-1,1)),
+                                  zaxis = list(range = c(-1,1))))
+
+# Display the figure
+fig
+```
+
+```{r}
+#| label: RTC_Bloch_Sphere_Collapsed_3_Spheres_Opacity
+#| message: false
+#| warning: false
+#| code-fold: true
+#| fig-cap: "Visualization: RTC Model showing 3 Different Collapsed Mind States as Spheres inside the Bloch Sphere with Opacity"
+#| out-width: "100%" 
+library(plotly)
+
+# Points on Bloch sphere
+theta <- seq(0, 2*pi, length.out = 100)
+phi <- seq(0,pi, length.out = 100)
+grid <- expand.grid(theta = theta, phi = phi)
+x <- sin(grid$phi) * cos(grid$theta)
+y <- sin(grid$phi) * sin(grid$theta)
+z <- cos(grid$phi)
+
+# Initialize the Bloch Sphere figure
+fig <- plot_ly() |> 
+  add_trace(x=x, y=y, z=z, type = "scatter3d", mode = "markers",
+            marker = list(size = 1, color = 'gray', opacity = 0.1)) |> 
+  add_trace(x = c(0,1), y = c(0,0), z = c(0,0), type = "scatter3d",
+            mode = 'lines', line = list(color = 'red', width = 4)) |> 
+  add_trace(x = c(0,0), y = c(0,1), z = c(0,0), type = "scatter3d",
+            mode = 'lines', line = list(color = 'green', width = 4)) |>
+  add_trace(x = c(0,0), y = c(0,0), z = c(0,1), type = "scatter3d",
+            mode = 'lines', line = list(color = 'blue', width = 4))
+
+# Define the Superposition State (before collapse)
+superposition_state <- list(
+  name = "Superposition State",
+  theta = pi/4,  # Arbitrary angle for superposition
+  phi = pi/3
+)
+
+# For superposition, the components are (cos(a)|0⟩ + sin(b)|1⟩)
+theta <- superposition_state$theta
+phi <- superposition_state$phi
+x <- sin(theta) * cos(phi)
+y <- sin(theta) * sin(phi)
+z <- cos(theta)
+
+# Add superposition state vector
+fig <- fig |> 
+  add_trace(x = c(0,x), y = c(0,y), z = c(0,z), 
+            type = "scatter3d", mode = 'lines', 
+            line = list(color = "black", width = 6)) |> 
+  add_trace(x = x, y = y, z = z, type = "scatter3d", mode = 'text',
+            text = superposition_state$name, textposition = "top center")
+
+# Define three different collapsed states (3 different spheres with different positions and opacities)
+# Sphere 1 - smaller, red, positioned at (-0.4, 0.4, 0.4)
+u <- seq(0, 2*pi, length.out = 100)
+v <- seq(0, pi, length.out = 100)
+x_sphere1 <- 0.3 * outer(cos(u), sin(v)) - 0.4
+y_sphere1 <- 0.3 * outer(sin(u), sin(v)) + 0.4
+z_sphere1 <- 0.3 * outer(rep(1, length(u)), cos(v)) + 0.4
+
+# Sphere 2 - medium, blue, positioned at (0.5, -0.5, 0)
+x_sphere2 <- 0.5 * outer(cos(u), sin(v)) + 0.5
+y_sphere2 <- 0.5 * outer(sin(u), sin(v)) - 0.5
+z_sphere2 <- 0.5 * outer(rep(1, length(u)), cos(v))
+
+# Sphere 3 - larger, green, positioned at (-0.5, -0.5, -0.5)
+x_sphere3 <- 0.7 * outer(cos(u), sin(v)) - 0.5
+y_sphere3 <- 0.7 * outer(sin(u), sin(v)) - 0.5
+z_sphere3 <- 0.7 * outer(rep(1, length(u)), cos(v)) - 0.5
+
+# Add the 3 spheres for the collapsed states with different positions and opacity
+fig <- fig |> 
+  add_trace(x = c(x_sphere1), y = c(y_sphere1), z = c(z_sphere1),
+            type = "scatter3d", mode = 'lines', line = list(color = 'lightblue', width = 4, opacity = 0.4)) |> 
+  add_trace(x = c(x_sphere2), y = c(y_sphere2), z = c(z_sphere2),
+            type = "scatter3d", mode = 'lines', line = list(color = 'blue', width = 4, opacity = 0.4)) |> 
+  add_trace(x = c(x_sphere3), y = c(y_sphere3), z = c(z_sphere3),
+            type = "scatter3d", mode = 'lines', line = list(color = 'darkblue', width = 4, opacity = 0.4))
+
+# Layout for 3D visualization
+fig <- fig |> layout(scene = list(aspectmode = "cube",
+                                  xaxis = list(range = c(-1,1)),
+                                  yaxis = list(range = c(-1,1)),
+                                  zaxis = list(range = c(-1,1))))
+
+# Display the figure
+fig
+```
+
+```{r}
+#| label: RTC_Bloch_Sphere_Visual_Experiences
+#| message: false
+#| warning: false
+#| code-fold: true
+#| fig-cap: "Visualization: Visual Experiences in Superposition (Sphere, Cube, Triangle) inside the Bloch Sphere"
+#| out-width: "100%" 
+library(plotly)
+
+# Points on Bloch sphere
+theta <- seq(0, 2*pi, length.out = 100)
+phi <- seq(0, pi, length.out = 100)
+grid <- expand.grid(theta = theta, phi = phi)
+x <- sin(grid$phi) * cos(grid$theta)
+y <- sin(grid$phi) * sin(grid$theta)
+z <- cos(grid$phi)
+
+# Initialize the Bloch Sphere figure
+fig <- plot_ly() |> 
+  add_trace(x=x, y=y, z=z, type = "scatter3d", mode = "markers",
+            marker = list(size = 1, color = 'gray', opacity = 0.1)) |> 
+  add_trace(x = c(0,1), y = c(0,0), z = c(0,0), type = "scatter3d",
+            mode = 'lines', line = list(color = 'red', width = 4)) |> 
+  add_trace(x = c(0,0), y = c(0,1), z = c(0,0), type = "scatter3d",
+            mode = 'lines', line = list(color = 'green', width = 4)) |>
+  add_trace(x = c(0,0), y = c(0,0), z = c(0,1), type = "scatter3d",
+            mode = 'lines', line = list(color = 'blue', width = 4))
+
+# Define the Superposition State (before collapse)
+superposition_state <- list(
+  name = "Superposition State",
+  theta = pi/4,  # Arbitrary angle for superposition
+  phi = pi/3
+)
+
+# For superposition, the components are (cos(a)|0⟩ + sin(b)|1⟩)
+theta <- superposition_state$theta
+phi <- superposition_state$phi
+x <- sin(theta) * cos(phi)
+y <- sin(theta) * sin(phi)
+z <- cos(theta)
+
+# Add superposition state vector
+fig <- fig |> 
+  add_trace(x = c(0,x), y = c(0,y), z = c(0,z), 
+            type = "scatter3d", mode = 'lines', 
+            line = list(color = "black", width = 6)) |> 
+  add_trace(x = x, y = y, z = z, type = "scatter3d", mode = 'text',
+            text = superposition_state$name, textposition = "top center")
+
+# Define the collapsed states: Sphere, Cube, Triangle
+# Sphere 1: Position at (-0.4, 0.4, 0.4) with red color
+u <- seq(0, 2*pi, length.out = 100)
+v <- seq(0, pi, length.out = 100)
+x_sphere1 <- 0.3 * outer(cos(u), sin(v)) - 0.4
+y_sphere1 <- 0.3 * outer(sin(u), sin(v)) + 0.4
+z_sphere1 <- 0.3 * outer(rep(1, length(u)), cos(v)) + 0.4
+
+# Cube 2: Position at (0.5, -0.5, 0) with blue color
+cube_x <- c(-0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5)
+cube_y <- c(-0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5)
+cube_z <- c(-0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5)
+# Cube connections
+cube_connections <- list(c(1, 2), c(2, 3), c(3, 4), c(4, 1), c(5, 6), c(6, 7), c(7, 8), c(8, 5),
+                         c(1, 5), c(2, 6), c(3, 7), c(4, 8))
+
+# Triangle 3: Position at (-0.5, -0.5, -0.5) with green color
+triangle_x <- c(0, 0.5, -0.5)
+triangle_y <- c(0.5, -0.5, -0.5)
+triangle_z <- c(0, 0.5, -0.5)
+
+# Add the 3 different shapes: Sphere, Cube, and Triangle with different positions and colors
+
+# Add Sphere 1 (Red)
+fig <- fig |> 
+  add_trace(x = c(x_sphere1), y = c(y_sphere1), z = c(z_sphere1),
+            type = "scatter3d", mode = 'lines', line = list(color = 'red', width = 4, opacity = 0.5)) 
+
+# Add Cube 2 (Blue)
+for (conn in cube_connections) {
+  fig <- fig |> 
+    add_trace(x = c(cube_x[conn[1]], cube_x[conn[2]]), 
+              y = c(cube_y[conn[1]], cube_y[conn[2]]), 
+              z = c(cube_z[conn[1]], cube_z[conn[2]]),
+              type = "scatter3d", mode = 'lines', 
+              line = list(color = 'blue', width = 4, opacity = 0.5))
+}
+
+# Add Triangle 3 (Green)
+fig <- fig |> 
+  add_trace(x = c(triangle_x, triangle_x[1]), 
+            y = c(triangle_y, triangle_y[1]), 
+            z = c(triangle_z, triangle_z[1]),
+            type = "scatter3d", mode = 'lines', 
+            line = list(color = 'green', width = 4, opacity = 0.5))
+
+# Layout for 3D visualization
+fig <- fig |> layout(scene = list(aspectmode = "cube",
+                                  xaxis = list(range = c(-1,1)),
+                                  yaxis = list(range = c(-1,1)),
+                                  zaxis = list(range = c(-1,1))))
+
+# Display the figure
+fig
+```
+```{r}
+#| label: RTC_Bloch_Sphere_Visual_Experiences_Fixed
+#| message: false
+#| warning: false
+#| code-fold: true
+#| fig-cap: "Visualization: Visual Experiences in Superposition (Sphere, Cube, Triangle) inside the Bloch Sphere"
+#| out-width: "100%" 
+library(plotly)
+
+# Points on Bloch sphere
+theta <- seq(0, 2*pi, length.out = 100)
+phi <- seq(0, pi, length.out = 100)
+grid <- expand.grid(theta = theta, phi = phi)
+x <- sin(grid$phi) * cos(grid$theta)
+y <- sin(grid$phi) * sin(grid$theta)
+z <- cos(grid$phi)
+
+# Initialize the Bloch Sphere figure
+fig <- plot_ly()
+
+# Define the Superposition State (before collapse)
+superposition_state <- list(
+  name = "Superposition State",
+  theta = pi/4,  # Arbitrary angle for superposition
+  phi = pi/3
+)
+
+# For superposition, the components are (cos(a)|0⟩ + sin(b)|1⟩)
+theta <- superposition_state$theta
+phi <- superposition_state$phi
+x <- sin(theta) * cos(phi)
+y <- sin(theta) * sin(phi)
+z <- cos(theta)
+
+# Add superposition state text only (removed vector line)
+fig <- fig |> 
+  add_trace(x = x, y = y, z = z, type = "scatter3d", mode = 'text',
+            text = superposition_state$name, textposition = "top center")
+
+# Define the collapsed states: Sphere, Cube, Triangle
+
+# Sphere 1: Position at (-0.4, 0.4, 0.4) with red color
+u <- seq(0, 2*pi, length.out = 100)
+v <- seq(0, pi, length.out = 100)
+x_sphere1 <- 0.3 * outer(cos(u), sin(v)) - 0.4
+y_sphere1 <- 0.3 * outer(sin(u), sin(v)) + 0.4
+z_sphere1 <- 0.3 * outer(rep(1, length(u)), cos(v)) + 0.4
+
+# Cube 2: Position at (0.5, -0.5, 0) with different colored faces
+cube_x <- c(-0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5)
+cube_y <- c(-0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5)
+cube_z <- c(-0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5)
+# Cube faces defined using vertices indices
+faces <- list(
+  c(1, 2, 3, 4), c(5, 6, 7, 8),  # top and bottom faces
+  c(1, 2, 6, 5), c(2, 3, 7, 6),  # front and back faces
+  c(3, 4, 8, 7), c(4, 1, 5, 8)   # left and right faces
+)
+
+# Triangle 3: Position at (-0.5, -0.5, -0.5) with green color
+triangle_x <- c(0, 0.5, -0.5)
+triangle_y <- c(0.5, -0.5, -0.5)
+triangle_z <- c(0, 0.5, -0.5)
+
+# Add the 3 different shapes: Sphere, Cube, and Triangle with different positions and colors
+
+# Add Sphere 1 (Red)
+fig <- fig |> 
+  add_trace(x = c(x_sphere1), y = c(y_sphere1), z = c(z_sphere1),
+            type = "scatter3d", mode = 'lines', line = list(color = 'red', width = 4, opacity = 0.5)) 
+
+# Add Cube 2 (Colored faces)
+for (i in seq_along(faces)) {
+  fig <- fig |> 
+    add_trace(x = c(cube_x[faces[[i]]], cube_x[faces[[i]]][1]), 
+              y = c(cube_y[faces[[i]]], cube_y[faces[[i]]][1]), 
+              z = c(cube_z[faces[[i]]], cube_z[faces[[i]]][1]),
+              type = "scatter3d", mode = 'lines', 
+              line = list(color = 'blue', width = 4, opacity = 0.5))
+}
+
+# Add Triangle 3 (Green colored)
+fig <- fig |> 
+  add_trace(x = c(triangle_x, triangle_x[1]), 
+            y = c(triangle_y, triangle_y[1]), 
+            z = c(triangle_z, triangle_z[1]),
+            type = "scatter3d", mode = 'lines', 
+            line = list(color = 'green', width = 4, opacity = 0.5))
+
+# Layout for 3D visualization
+fig <- fig |> layout(scene = list(aspectmode = "cube",
+                                  xaxis = list(range = c(-1,1)),
+                                  yaxis = list(range = c(-1,1)),
+                                  zaxis = list(range = c(-1,1))))
+
+# Display the figure
+fig
+```
+The Bloch sphere is a representation tool for human intuition, not a literal depiction of quantum reality. Superposition states are probabilistic descriptors of measurement outcomes, inherently non-static due to:
+
+- Time evolution governed by quantum dynamics,
+
+- Basis-dependent interpretation,
+
+- Irreversible collapse during measurement.
+
+Thus, while the Bloch sphere simplifies visualization, it masks the transient, observer-dependent nature of quantum states.

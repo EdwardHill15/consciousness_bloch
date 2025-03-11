@@ -1,0 +1,658 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{3}
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={Quantum Computing Superposition},
+  pdfauthor={Edward F. Hillenaar},
+  pdfkeywords={Keywords: Quantum Computers, superposition, qubit},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Quantum Computing Superposition}
+\author{Edward F. Hillenaar}
+\date{2025-03-11}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+This is the abstract of the paper.
+\end{abstract}
+
+
+\section{\texorpdfstring{\textbf{Introduction to Quantum
+Computing}}{Introduction to Quantum Computing}}\label{introduction-to-quantum-computing}
+
+Quantum Computing is a Cutting edge field that uses principles of
+quantum mechanics to process information in ways that classical
+computers cannot. In a classical computer like the one you are probably
+watching this on, information is stored in bits which are either zero or
+one, but in Quantum Computing, we use quantum bits also called qubits.
+These quits have some mind-blowing properties. One of these properties
+is superposition. Superposition is what we are focusing on here.
+
+\subsection{\texorpdfstring{\textbf{What is a
+Qubit?}}{What is a Qubit?}}\label{what-is-a-qubit}
+
+Qubit, unlike a classical bit that is either zero or one, a qubit can be
+in a state that's a mix of zero and one at the same time. So, this
+ability to exist in multiple states simultaneously is called
+superposition, and this is one of the superpowers that makes quantum
+computers so powerful.
+
+\subsection{\texorpdfstring{\textbf{Superposition
+Aanalogy}}{Superposition Aanalogy}}\label{superposition-aanalogy}
+
+To understand superosition more clearly, imagine a spinning coin. When
+it's in the air, it's not just heads or just Tails; it's kind of both
+until it lands. Similarly, a qubit in a superposition isn't committed to
+being zero or one until we measure it. Once we do, it lands on one state
+or the other. So, it is this flexibility that lets quantum computers
+explore many possibilities at once.
+
+\subsection{\texorpdfstring{\textbf{Mathematical
+Representation}}{Mathematical Representation}}\label{mathematical-representation}
+
+A qubit's state is generally represented as:
+
+\begin{equation}
+|\psi\rangle = \alpha |0\rangle + \beta |1\rangle
+\end{equation}
+
+where (\alpha) and (\beta) are complex numbers that satisfy the
+normalization condition:
+
+\begin{equation}
+|\alpha|^2 + |\beta|^2 = 1
+\end{equation}
+
+\subsection{\texorpdfstring{\textbf{Meaning in Quantum Computing
+Notation (Dirac
+Notation)}}{Meaning in Quantum Computing Notation (Dirac Notation)}}\label{meaning-in-quantum-computing-notation-dirac-notation}
+
+In quantum computing, the vertical bar \(|\) and greater-than \(>\)
+symbols are part of Dirac notation (also called bra-ket notation), which
+is used to describe quantum states.
+
+A ket represents a column vector (a quantum state):
+
+\begin{equation}
+∣ψ⟩
+\end{equation}
+
+This means the quantum state \(\psi\).
+
+Examples:
+
+\begin{equation}
+∣0⟩,∣1⟩
+\end{equation}
+
+\(|0\rangle\) represents the basis state corresponding to the 0 state.
+\(|1\rangle\) represents the basis state corresponding to the 1 state. A
+bra represents a row vector:
+
+\begin{equation}
+⟨ψ∣
+\end{equation}
+
+Together, bra-ket notation is used for inner products:
+
+\begin{equation}
+⟨ϕ∣ψ⟩
+\end{equation}
+
+This represents the probability amplitude of measuring one quantum state
+in another.
+
+In quantum mechanics we where you have this straight line zero and
+greater than symbol that represents a ket-vector or a state vector and
+it describes quantum system in its ground state. So, zero represents
+state where the qubit is in zero state, while one represents the state
+where the qubit is in one state. Also zero is usually referred to as the
+ground state or the initial state of a quantum system. So, these zero
+and one are the basic states, just like heads and tails, and alpha and
+beta are the numbers, specifically, they are actually complex numbers.
+And it tells us how much of each state is in the mix. Note that they
+follow a rule that the square of their magnitudes must add up to one:
+
+rule:
+
+\begin{equation}
+|\alpha|^2 + |\beta|^2 = 1
+\end{equation}
+
+which means that if you take the absolute value of alpha square plus the
+absolute value of beta square, then that should give you one. So, the
+squares basically represent probabilities that we are going to soon
+visualize.
+
+\subsection{\texorpdfstring{\textbf{Measurement and
+Probabilities}}{Measurement and Probabilities}}\label{measurement-and-probabilities}
+
+When we measure a qubit, it collapses to either ket-zero with the
+probability of absolute alpha square, or ket-1, with the probability of
+absolute beta square.
+
+In equational terms: \(|0>\) with a probability of \(|\alpha|^2\), or
+\(|1>\) with a probability of \(|\beta|^2\).
+
+For example, if alpha and beta are both 1, divided square root of 2, the
+qubit has 50\% chance of being zero and 50\% chance of being 1. So,
+let's see this in action with R.
+
+\subsection{\texorpdfstring{\textbf{Visualization 1: Bar Plot of
+Probabilities}}{Visualization 1: Bar Plot of Probabilities}}\label{visualization-1-bar-plot-of-probabilities}
+
+So, first we'll create a simple bar plot in R to show these measurement
+probabilities. Now suppose our qubit is in such a state that both alpha
+and beta are 1 divided by square root of two
+
+\begin{equation}
+\frac{1}{\sqrt{2}} |0\rangle + \frac{1}{\sqrt{2}} |1\rangle
+\end{equation}
+
+so 4:50 what we'll do is we'll make use of a 4:51 library called ggplot
+4:54 2 and then we'll specify Alpha and beta 5:01 in the third window
+you can see the 5:03 actual values now let's say p 0 5:05 represents
+probability for State 0 and 5:08 it is absolute value of 5:11 alpha
+whole Square so basically it comes 5:14 to 0.5 and 5:18 P1 also 05 so
+these are 5:22 amplitudes and these are 5:25 probabilities so let's
+create a data 5:27 frame DF 5:30 using function data do frame and then
+we 5:33 specify these two states So within codes 5:37 get 5:39 0 get
+5:42 one so that will be one column and then 5:45 the 5:46 probability
+so probabilities are stored 5:48 in p 0 and 5:50 P1 so this is a small
+table you can see 5:53 2x two two observations two variables 5:56 you
+have the states and the 5:58 probabilities using function GG plot we
+6:01 can use our data frame 6:03 DF and Aesthetics on the x-axis we 6:07
+specify 6:10 State and y- axis will have the 6:12 probability 6:13
+values we add a layer and specify the 6:16 geometric shape to be bar for
+bar plot 6:20 so I'm going to use stat equals 6:23 identity and because
+we'll get two bars 6:26 I'm going to 6:28 use Maybe blue and 6:33 red we
+can limit y values to 6:36 0o and 6:38 one give a 6:41 title measurement
+6:43 probabilities for X 6:46 label we can call it Cubit 6:49 State and
+the final layer so label for 6:52 y- 6:53 axis so when you run this code
+you will 6:56 see a bar plot with two bars each at 0.5 6:59 showing that
+this Cubit is perfectly 7:01 balanced between 0 and 7:04 one so this is
+very cool right but note 7:07 that superposition is more than just 7:10
+probabilities because it also involves 7:12 something called phases so
+that brings 7:15 us to our next visualization called 7:17 blotch
+
+\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-AbeMasaoux26Ives1990}
+Abe, Masao \& Ives, C. (Translators). (1990). \emph{{Kitar{õ} Nishida:
+An Inquiry into the Good}}. Yale University Press.
+
+\bibitem[\citeproctext]{ref-Abrol2023}
+Abrol, M. (2023). {Mapping the notions of the self and the world in the
+works of Henri Bergson and Nishida Kitarō}. \emph{Bergsoniana},
+\emph{3}(July 2023). \url{https://doi.org/10.4000/bergsoniana.1204}
+
+\bibitem[\citeproctext]{ref-Albarracin2023}
+Albarracin, M., Pitliya, R. J., Ramstead, M. J. D., \& Yoshimi, J.
+(2023). {Mapping Husserlian Phenomenology onto~Active Inference}.
+\emph{Communications in Computer and Information Science}, \emph{1721
+CCIS}, 99--111. \url{https://doi.org/10.1007/978-3-031-28719-0_7}
+
+\bibitem[\citeproctext]{ref-Bagby2021}
+Bagby, J. R. (2021). {Reconstructing Bergson's Critique of Intensive
+Magnitude}. \emph{Journal of the British Society for Phenomenology},
+\emph{52}(1), 80--94.
+\url{https://doi.org/10.1080/00071773.2020.1806688}
+
+\bibitem[\citeproctext]{ref-Bergson1910a}
+Bergson, H. (1910b). \emph{{Time and Free Will: An Essay on the
+Immediate Data of Consciousness}}. George Allen \& Unwin LTD.
+
+\bibitem[\citeproctext]{ref-Bergson1910}
+Bergson, H. (1910a). \emph{{Time and Free Will: An Essay on the
+Immediate Data of Consciousness}}. Pantianos Classics.
+
+\bibitem[\citeproctext]{ref-Bergson1911}
+Bergson, H. (1911). \emph{{Matter and Memory}}. George Allen \& Unwin
+LTD.
+
+\bibitem[\citeproctext]{ref-Bergson1922a}
+Bergson, H. (1922a). \emph{{Creative Evolution}}. Macmillan; Co.
+
+\bibitem[\citeproctext]{ref-Bergson1922}
+Bergson, H. (1922b). \emph{{Duration and simultaneity: with reference to
+Einstein's theory}}. The Bobbs-Merrill Company, INC.
+
+\bibitem[\citeproctext]{ref-Bergson1991}
+Bergson, H. (1991). \emph{{Matter and Memory}}. Zone Books.
+
+\bibitem[\citeproctext]{ref-Bergson1999}
+Bergson, H. (1999). \emph{{Duration and Simultaneity. Bergson and the
+Einsteinian Universe}}. Clinamen Press.
+
+\bibitem[\citeproctext]{ref-Bond2007}
+Bond, R. J., \& Keane, W. J. (2007). \emph{{An Introduction to Abstract
+Mathematics}}. Waveland Press, INC.
+\url{http://scioteca.caf.com/bitstream/handle/123456789/1091/RED2017-Eng-8ene.pdf?sequence=12&isAllowed=y\%0Ahttp://dx.doi.org/10.1016/j.regsciurbeco.2008.06.005\%0Ahttps://www.researchgate.net/publication/305320484_SISTEM_PEMBETUNGAN_TERPUSAT_STRATEGI_MELESTARI}
+
+\bibitem[\citeproctext]{ref-Brough1972}
+Brough, J. (1972). \emph{{The emergence of an absolute consciousness in
+Husserl's early writings on time-consciousness}}. Georgetown University.
+\url{https://doi.org/10.1007/BF01248638}
+
+\bibitem[\citeproctext]{ref-Bunnag2017}
+Bunnag, A. (2017). \emph{{Buddhist Causality and Henri Bergson's
+'Duration': A Defense from Theravada Buddhist Viewpoint}}.
+\url{https://doi.org/10.2139/ssrn.3097160}
+
+\bibitem[\citeproctext]{ref-Bunnag2019}
+Bunnag, A. (2019). {The concept of time in philosophy: A comparative
+study between Theravada Buddhist and Henri Bergson's concept of time
+from Thai philosophers' perspectives}. \emph{Kasetsart Journal of Social
+Sciences}, \emph{40}(1), 179--185.
+\url{https://doi.org/10.1016/j.kjss.2017.07.007}
+
+\bibitem[\citeproctext]{ref-Campo2023}
+Campo, A. (2023). {Henri Bergson's complete mysticism and Kitaro
+Nishida's energetism: a case of common intuition}. \emph{Bergsoniana},
+\emph{3}(July 2023). \url{https://doi.org/10.4000/bergsoniana.1316}
+
+\bibitem[\citeproctext]{ref-Dolciani1965}
+Dolciani, Berman, \& Freilich. (1965). \emph{{Modern Algebra: Structure
+and Method. Nook 1}}. Houghton Miffin.
+
+\bibitem[\citeproctext]{ref-Freiwald2014}
+Freiwald, R. C. (2014). \emph{{Introduction to Set Theory and
+Topology}}. Washington University. \url{https://doi.org/10.2307/3613583}
+
+\bibitem[\citeproctext]{ref-Fujita2013}
+Fujita, M. (2013). {On the idea of ` basho' in the philosophy of Kitarō
+Nishida}. \emph{Ethos: Quarterly of the John Paul II Institute at the
+Catholic University of Lublin and the John Paul II Foundation},
+\emph{4}(104), 65--77.
+
+\bibitem[\citeproctext]{ref-Gelunas2001}
+Gelūnas, A. (2001). {{``Pure Experience''} and the Problem of Order in
+the Early Philosophy of Nishida Kitarō}. \emph{Acta Orientalia
+Vilnensia}, \emph{2}(1990).
+\url{https://doi.org/10.15388/aov.2001.18347}
+
+\bibitem[\citeproctext]{ref-Hammack2018}
+Hammack, R. (2018). \emph{{Book of Proof (3rd edition)}}. Richard
+Hammack.
+
+\bibitem[\citeproctext]{ref-Higaki2020}
+Higaki, T., \& Aames, J. (Translator). (2020). \emph{{Nishida Kitar{õ}'s
+Philosophy of Life}}. Mimesis International.
+
+\bibitem[\citeproctext]{ref-Kitaro2012}
+Kitaro, N. (2012). {The unsolved issue of consciousness}.
+\emph{Philosophy East and West}, \emph{62}(1), 44--59.
+\url{https://doi.org/10.1353/pew.2012.0013}
+
+\bibitem[\citeproctext]{ref-Kitaro1987}
+Kitaro, N., Viglielmo, V. H. (Translator)., Takeuchi Toshinori
+(Translator), \& O'Leary, J. S. (Translator). (1987). \emph{{Intuition
+and Reflection in Self-Consciousness}}. State University of New York
+Press.
+
+\bibitem[\citeproctext]{ref-Kitaro2020}
+Kitarõ, N., Viglielmo, Y. H. with T. Y., \& (Translators), J. S. O.
+(2020). \emph{{Intuition and Reflection in Self-Consciousness.}}
+Chisokud{õ} Publications.
+
+\bibitem[\citeproctext]{ref-Kleiner2020}
+Kleiner, J. (2020a). {Mathematical models of consciousness}.
+\emph{Entropy}, \emph{22}(6). \url{https://doi.org/10.3390/E22060609}
+
+\bibitem[\citeproctext]{ref-Kleiner2020a}
+Kleiner, J. (2020b). {Mathematical models of consciousness}.
+\emph{Entropy}, \emph{22}(6). \url{https://doi.org/10.3390/E22060609}
+
+\bibitem[\citeproctext]{ref-Kleiner2024}
+Kleiner, J., \& Ludwig, T. (2024). {What is a mathematical structure of
+conscious experience?} \emph{Synthese}, \emph{203}(3), 1--24.
+\url{https://doi.org/10.1007/s11229-024-04503-4}
+
+\bibitem[\citeproctext]{ref-Kraus1998}
+Kraus, E. M. (1998). \emph{{The Metaphysics of Experience: A Companion
+to Whitehead's Process and Reality American Philosophy Series,
+1073-2764}}. Fordham University Press.
+
+\bibitem[\citeproctext]{ref-Krummel2012}
+Krummel, J. W. M., \& Nagatomo, S. (Translators). (2012). \emph{{Place
+\& Dialect: Two Essays by Nishida Kitaro}} (Vol. 11). Oxford University
+Press. \url{https://arxiv.org/abs/arXiv:1011.1669v3}
+
+\bibitem[\citeproctext]{ref-Lundy2018}
+Lundy, C. (2018). {Bergson's Method of Problematisation and the Pursuit
+of Metaphysical Precision}. \emph{Angelaki}, \emph{23}(3), 31--44.
+
+\bibitem[\citeproctext]{ref-Massey2015}
+Massey, H. (2015). \emph{{The Origin of Time: Heidegger and Bergson}}.
+SUNY Press.
+\url{https://revistas.ufrj.br/index.php/rce/article/download/1659/1508\%0Ahttp://hipatiapress.com/hpjournals/index.php/qre/article/view/1348\%5Cnhttp://www.tandfonline.com/doi/abs/10.1080/09500799708666915\%5Cnhttps://mckinseyonsociety.com/downloads/reports/Educa}
+
+\bibitem[\citeproctext]{ref-MEMORY2020a}
+MEMORY, P. (2020a). \emph{{Henri Bergson: Time and Free Will (chapter by
+chapter guide pt. 1)}}.
+\url{https://www.youtube.com/watch?v=fyM89tnW1Uk}
+
+\bibitem[\citeproctext]{ref-MEMORY2020}
+MEMORY, P. (2020b). \emph{{Henri Bergson: Time and Free Will (chapter by
+chapter guide pt. 2)}}.
+\url{https://www.youtube.com/watch?v=VMpuee3LLvw}
+
+\bibitem[\citeproctext]{ref-MEMORY2020b}
+MEMORY, P. (2020c). \emph{{Henri Bergson: Time and Free Will (chapter by
+chapter guide pt.3, final video)}}.
+\url{https://www.youtube.com/watch?v=cdqKV1C43f0}
+
+\bibitem[\citeproctext]{ref-MEMORY2021}
+MEMORY, P. (2021). \emph{{Intro to Matter and Memory: Henri Bergson's
+Theory of the External Image}}.
+\url{https://www.youtube.com/watch?v=OLmvc6p5CB4&t=72s}
+
+\bibitem[\citeproctext]{ref-Millspaugh2018}
+Millspaugh, R. P. (2018). {Elementary Set Theory}. \emph{Open
+Educational Resources}, \emph{7}. \url{https://doi.org/10.31356/oers007}
+
+\bibitem[\citeproctext]{ref-Miranker2009}
+Miranker, W. L., \& Zuckerman, G. J. (2009). {Mathematical foundations
+of consciousness}. \emph{Journal of Applied Logic}, \emph{7}(4),
+421--440. \url{https://doi.org/10.1016/j.jal.2008.05.002}
+
+\bibitem[\citeproctext]{ref-Nishida1987a}
+Nishida, K. (1987). {The Logic of Topos and the Religious Worldview}.
+\emph{The Eastern Buddhist}, \emph{20}(2), 93--96.
+
+\bibitem[\citeproctext]{ref-Nishida1987}
+Nishida, K., \& Dilworth, D. A. (Translator). (1987). \emph{{Last
+Writings: Nothingness and the Religious Worldview}}. University of
+Hawaii Press.
+\url{http://www.amazon.com/Last-Writings-Nothingness-Religious-Worldview/dp/0824815548\%3FSubscriptionId\%3D0NM5T5X751JWT17C4GG2\%26tag\%3Dsonnysoftware\%26linkCode\%3Dxm2\%26camp\%3D2025\%26creative\%3D165953\%26creativeASIN\%3D0824815548}
+
+\bibitem[\citeproctext]{ref-Rahim2014}
+Rahim, F. A. (2014). \emph{{Axioms of Set Theory and Equivalents of
+Axiom of Choice}}.
+
+\bibitem[\citeproctext]{ref-Resende2022}
+Resende, P. (2022). \emph{{Qualia as physical measurements: a
+mathematical model of qualia and pure concepts}}. 1--20.
+\url{http://arxiv.org/abs/2203.10602}
+
+\bibitem[\citeproctext]{ref-Robbins2000}
+Robbins, S. E. (2000). {Bergson, perception and Gibson}. \emph{Journal
+of Consciousness Studies}, \emph{7}(5), 23--45.
+
+\bibitem[\citeproctext]{ref-Robbins2006a}
+Robbins, S. E. (2006). {On the Possibility of Direct Memory}. In
+\emph{In v.w. Fallio (ed.) new developments in consciousness research}
+(pp. 1--64). Nova Science.
+
+\bibitem[\citeproctext]{ref-Robbins2011}
+Robbins, S. E. (2011). {On the possibility of direct memory}.
+\emph{Perspectives in Psychiatry Research}, \emph{2000}, 77--140.
+
+\bibitem[\citeproctext]{ref-Robbins2013}
+Robbins, S. E. (2013). {Form, Qualia and time: The hard problem
+reformed}. \emph{Mind and Matter}, \emph{11}(2), 153--181.
+
+\bibitem[\citeproctext]{ref-Robbins2015}
+Robbins, S. E. (2015). \emph{{Bergson, Gibson and the Image of the
+External World}} (pp. 1--23). Fidelity Information Services.
+
+\bibitem[\citeproctext]{ref-Robbins2017d}
+Robbins, S. E. (2017a). \emph{{Bergson's Holographic Theory - 1 - The
+image of the external world Title}}.
+\url{https://www.youtube.com/watch?v=RtuxTXEhj3A}
+
+\bibitem[\citeproctext]{ref-Robbins2017g}
+Robbins, S. E. (2017b). \emph{{Bergson's Holographic Theory - 2 - J. J.
+Gibson, invariance, events}}.
+\url{https://www.youtube.com/watch?v=EascxD6coJk}
+
+\bibitem[\citeproctext]{ref-Robbins2017c}
+Robbins, S. E. (2017c). \emph{{Bergson's Holographic Theory - 3 - Time,
+scales, subject and object}}.
+\url{https://www.youtube.com/watch?v=0326lMlhmf0}
+
+\bibitem[\citeproctext]{ref-Robbins2017f}
+Robbins, S. E. (2017d). \emph{{Bergson's Holographic Theory - 4 -
+memory, 4d being, recall}}.
+\url{https://www.youtube.com/watch?v=Q5ajYxeBZn8}
+
+\bibitem[\citeproctext]{ref-Robbins2020a}
+Robbins, S. E. (2020). {Is Experience Stored in the Brain? A Current
+Model of Memory and the Temporal Metaphysic of Bergson}.
+\emph{Axiomathes}, 1--9.
+https://doi.org/\url{https://doi.org/10.1007/s10516-020-09483-x}
+
+\bibitem[\citeproctext]{ref-Robbins2023b}
+Robbins, S. E. (2023). {Gibson and Time: The Temporal Framework of
+Direct Perception}. \emph{Ecological Psychology}, \emph{February}.
+\url{https://doi.org/10.1080/10407413.2023.2170234}
+
+\bibitem[\citeproctext]{ref-RobertSchinzingerTranslator1958}
+Robert Schinzinger (Translator). (1958). \emph{{Kitaro Nishida
+Intelligibility and the Philosophy of Nothingness: Three Philosophical
+Essays}}. East-West Center Press.
+\url{http://scioteca.caf.com/bitstream/handle/123456789/1091/RED2017-Eng-8ene.pdf?sequence=12&isAllowed=y\%0Ahttp://dx.doi.org/10.1016/j.regsciurbeco.2008.06.005\%0Ahttps://www.researchgate.net/publication/305320484_SISTEM_PEMBETUNGAN_TERPUSAT_STRATEGI_MELESTARI}
+
+\bibitem[\citeproctext]{ref-Shibata}
+Shibata, M. (n.d.). \emph{{The Diary of a Zen Layman: The Philosopher
+Nishida Kitarō}}.
+
+\bibitem[\citeproctext]{ref-Signorelli2021}
+Signorelli, C. M., Wang, Q., \& Khan, I. (2021). {A compositional model
+of consciousness based on consciousness-only}. \emph{Entropy},
+\emph{23}(3), 1--18. \url{https://doi.org/10.3390/e23030308}
+
+\bibitem[\citeproctext]{ref-StanfordEncyclopediaofPhilosophy2024}
+Stanford Encyclopedia of Philosophy. (2024). \emph{{Nishida Kitarō}}.
+\url{https://plato.stanford.edu/entries/nishida-kitaro/}
+
+\bibitem[\citeproctext]{ref-Tornquist2023}
+Törnquist, A., \& Mammen, J. (2023). {Set Theory and A Model of the Mind
+in Psychology}. \emph{Review of Symbolic Logic}, \emph{16}(4),
+1233--1259. \url{https://doi.org/10.1017/S1755020322000107}
+
+\bibitem[\citeproctext]{ref-Vermeiren2021}
+Vermeiren, F. (2021). {Bergson and Intensive Magnitude: Dismantling His
+Critique}. \emph{Journal of the British Society for Phenomenology},
+\emph{52}(1), 66--79.
+\url{https://doi.org/10.1080/00071773.2020.1754131}
+
+\bibitem[\citeproctext]{ref-Vermeiren2022}
+Vermeiren, F. (2022). {Bergson and the Kantian Concept of Intensive
+Magnitude}. \emph{Journal of the British Society for Phenomenology},
+\emph{53}(1), 91--104.
+\url{https://doi.org/10.1080/00071773.2021.1910854}
+
+\bibitem[\citeproctext]{ref-Whitehead1926}
+Whitehead, A. N. (1926). \emph{{Science and the Modern World}}.
+Cambridge University Press.
+\url{https://doi.org/10.1017/CBO9781107415324.004}
+
+\bibitem[\citeproctext]{ref-Whitehead1929}
+Whitehead, A. N. (1929). \emph{{Process and Reality. An Essay in
+Cosmology. Giffors Lectures Delivered in the University of Edinburgh
+During the Session 1927-28}}. Macmillan Publishing Co., Inc.
+
+\end{CSLReferences}
+
+
+
+
+\end{document}
