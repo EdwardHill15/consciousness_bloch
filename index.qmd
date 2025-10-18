@@ -13,11 +13,11 @@ abstract: |
 keywords: "Keywords: Quantum Computers, superposition, qubit"
 
 format:
-  pdf:
-    documentclass: article
-    keep-tex: true  # Retain intermediate .tex file for debugging
-    number-sections: true  # Enable section numbering
-    number-depth: 3  # Controls depth of numbering
+  # pdf:
+  #   documentclass: article
+  #   keep-tex: true  # Retain intermediate .tex file for debugging
+  #   number-sections: true  # Enable section numbering
+  #   number-depth: 3  # Controls depth of numbering
   html:
     mathjax: true
     number-sections: true  # Enables numbered equations in HTML
@@ -109,13 +109,13 @@ For example, if alpha and beta are both 1, divided square root of 2, the qubit h
 
 ## **Visualization 1: Bar Plot of Probabilities**
 
-So, first we'll create a simple bar plot in R to show these measurement probabilities. Now suppose our qubit is in such a state that both alpha and beta are 1 divided by square root of two 
+So, first we'll create a simple bar plot in R to show these measurement probabilities. Now suppose our qubit is in such a state that both alpha and beta are 1 divided by square root of two
 
 \begin{equation}
 \frac{1}{\sqrt{2}} |0\rangle + \frac{1}{\sqrt{2}} |1\rangle
 \end{equation}
 
-So, what we'll do is; we'll make use of a library called ggplot and then we'll specify alpha and beta. 
+So, what we'll do is; we'll make use of a library called ggplot and then we'll specify alpha and beta.
 
 ```{r}
 #| label: bar-plot-superposition
@@ -149,18 +149,13 @@ ggplot(df, aes(x=state, y=probability)) +
 
 ```
 
-When you run this code, you will see a bar plot with two bars each at 0.5
-showing that this qubit is perfectly balanced between 0 and 1. 
-Note that superposition is more than just probabilities, because it also involves
-something called **Phases**. So, that brings us to our next visualization called
-Bloch Sphere
+When you run this code, you will see a bar plot with two bars each at 0.5 showing that this qubit is perfectly balanced between 0 and 1. Note that superposition is more than just probabilities, because it also involves something called **Phases**. So, that brings us to our next visualization called Bloch Sphere
 
 ## **The Bloch Sphere in R**
 
-In order to fully capture qubit's state, including its phases, we use visualization called Bloch Sphere. So, you can visualize a 3D sphere where the North Pole is ket-0 and South Pole is Ket-1. And points on the equator represent superpositions, with equal probabilities, like our example, but with different phases that affect how qubits interfere with each other. So, this Bloch Sphere is the ultimate way to visualize a qubit. 
+In order to fully capture qubit's state, including its phases, we use visualization called Bloch Sphere. So, you can visualize a 3D sphere where the North Pole is ket-0 and South Pole is Ket-1. And points on the equator represent superpositions, with equal probabilities, like our example, but with different phases that affect how qubits interfere with each other. So, this Bloch Sphere is the ultimate way to visualize a qubit.
 
-So, let's plot this in R, and for this we need a library called `plotly`. 
-
+So, let's plot this in R, and for this we need a library called `plotly`.
 
 ## ***Visualization 2: Bloch Sphere with R***
 
@@ -228,9 +223,7 @@ fig
 
 # **Conclusion**
 
-Superposition is what lets Qubits be more than just zeros or ones. It is the foundation of quantum computing's power and by visualizing it
-with tools like bar plots and Bloch Sphere, we can start to grasp or
-understand these strange quantum states. In this article we have used R programming to bring these concepts to life, making quantum computing a bit less mysterious. 
+Superposition is what lets Qubits be more than just zeros or ones. It is the foundation of quantum computing's power and by visualizing it with tools like bar plots and Bloch Sphere, we can start to grasp or understand these strange quantum states. In this article we have used R programming to bring these concepts to life, making quantum computing a bit less mysterious.
 
 ```{r}
 #| label: RTC_Bloch_Sphere_Collapsed_Sphere
@@ -497,6 +490,7 @@ fig <- fig |> layout(scene = list(aspectmode = "cube",
 # Display the figure
 fig
 ```
+
 ```{r}
 #| label: RTC_Bloch_Sphere_Visual_Experiences_Fixed
 #| message: false
@@ -595,12 +589,13 @@ fig <- fig |> layout(scene = list(aspectmode = "cube",
 # Display the figure
 fig
 ```
+
 The Bloch sphere is a representation tool for human intuition, not a literal depiction of quantum reality. Superposition states are probabilistic descriptors of measurement outcomes, inherently non-static due to:
 
-- Time evolution governed by quantum dynamics,
+-   Time evolution governed by quantum dynamics,
 
-- Basis-dependent interpretation,
+-   Basis-dependent interpretation,
 
-- Irreversible collapse during measurement.
+-   Irreversible collapse during measurement.
 
 Thus, while the Bloch sphere simplifies visualization, it masks the transient, observer-dependent nature of quantum states.

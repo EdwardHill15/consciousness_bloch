@@ -8,6 +8,7 @@ format:
   # pdf:
   #   documentclass: article
   #   keep-tex: true  # Retain intermediate .tex file for debugging
+  #   webshot: true
   html:
     mathjax: true
 project:
@@ -17,6 +18,7 @@ csl: apa.csl
 nocite: |
   @*
 ---
+
 ## Introduction
 
 The "hard problem of consciousness" (Chalmers, 1995), concerning how subjective experience arises from objective physical processes, persists as a central challenge. The Resonance Theory of Consciousness (RTC) provides a unique perspective by proposing that consciousness emerges not solely from brain activity, but through interactions with a foundational Vibrational Holographic Field (Hunt & Schooler, 2019). This field is characterized by dynamic resonance patterns that encode potential conscious experiences. In RTC, perception and experience act as key faculties of consciousness that shape our awareness. This article explores this framework through two primary visualizations: a Holographic Vibrational Field on a Bloch Sphere (@fig-holographic_bloch) and a Collapsed Qubit State visualized as a Cube within that Field (@fig-holographic_bloch_collapsed). We discuss how these figures, inspired by quantum mechanics and holographic principles (Pribram, 1991), demonstrate a departure from traditional materialism and offer a potential pathway towards understanding the emergence of subjective experience.
@@ -29,8 +31,8 @@ Central to RTC is the concept of a Vibrational Holographic Field (VHF) as the fu
 
 The Bloch sphere (see @fig-holographic_bloch) provides a powerful visualization of the VHF.
 
-*   The **Sphere Itself**: The Bloch sphere typically represents the state space of a qubit (Hameroff & Penrose, 2014). Here, it symbolizes the VHF – a fundamental substrate of reality.
-*   **Surface Oscillations and Modulations**: The R-code-generated surface oscillations and sinusoidal modulations visualize the dynamic and continuous wave patterns within the VHF. These patterns, while not directly perceivable, are the foundation upon which consciousness operates.
+-   The **Sphere Itself**: The Bloch sphere typically represents the state space of a qubit (Hameroff & Penrose, 2014). Here, it symbolizes the VHF – a fundamental substrate of reality.
+-   **Surface Oscillations and Modulations**: The R-code-generated surface oscillations and sinusoidal modulations visualize the dynamic and continuous wave patterns within the VHF. These patterns, while not directly perceivable, are the foundation upon which consciousness operates.
 
 ```{r}
 #| label: fig-holographic_bloch
@@ -38,7 +40,7 @@ The Bloch sphere (see @fig-holographic_bloch) provides a powerful visualization 
 #| warning: false
 #| code-fold: true
 #| fig-cap: "Holographic Vibrational Field on Bloch Sphere"
-#| out-width: "100%"
+
 library(plotly)
 
 # Generate base Bloch sphere coordinates
@@ -78,7 +80,7 @@ fig <- plot_ly(x = ~x, y = ~y, z = ~z,
   colorbar(title = "Vibrational Intensity")
 
 # Add quantum state vector components
-fig <- fig |> 
+fig <- fig |>
   add_trace(
     type = "cone",
     x = c(0, 0, 0),
@@ -104,18 +106,14 @@ In RTC, perception functions to collapse dynamic resonance wave patterns within 
 
 While perception yields static images, experience goes further, acting as:
 
-*   The **integral of perception**, synthesizing individual perceptual moments into a broader, cohesive awareness (Tononi, 2008).
-*   The **differential of resonance wave patterns**, arising from changes and variations within the underlying dynamics of the VHF.
+-   The **integral of perception**, synthesizing individual perceptual moments into a broader, cohesive awareness (Tononi, 2008).
+-   The **differential of resonance wave patterns**, arising from changes and variations within the underlying dynamics of the VHF.
 
 Experience therefore forms a continuous flow that connects perception with the broader, internal dynamics of the VHF. It enables consciousness to integrate discrete perceptual moments into a unified sense of awareness over time (Northoff, 2016).
 
 ### Figure 2: Holographic Vibrational Field with Collapsed Qubit State (Cube)
 
-This figure (see @fig-holographic_bloch_collapsed) directly visualizes the collapse process. The cube represents a collapsed quantum state – a localized "form" emerging from the broader VHF.
-*   **The Cube as Collapsed State**:  The cube represents the "static image" formed through perception, where a range of dynamic potentials within the VHF are collapsed into a definite perceptual object. The collapse transforms these dynamic resonance patterns into stable forms (static images).
-*   **Connection to Quantum Mechanics:** The cube is a visual analogue to wavefunction collapse in quantum mechanics, where an observer’s act of measurement forces a system from a superposition of states into a definite state.
-*   **Vibrational Intensity** The surface and volume of the sphere represent the Vibrational field, in which there are greater amplitudes of vibrations (red) and lesser amplitude of vibrations (blue).
-
+This figure (see @fig-holographic_bloch_collapsed) directly visualizes the collapse process. The cube represents a collapsed quantum state – a localized "form" emerging from the broader VHF. \* **The Cube as Collapsed State**: The cube represents the "static image" formed through perception, where a range of dynamic potentials within the VHF are collapsed into a definite perceptual object. The collapse transforms these dynamic resonance patterns into stable forms (static images). \* **Connection to Quantum Mechanics:** The cube is a visual analogue to wavefunction collapse in quantum mechanics, where an observer’s act of measurement forces a system from a superposition of states into a definite state. \* **Vibrational Intensity** The surface and volume of the sphere represent the Vibrational field, in which there are greater amplitudes of vibrations (red) and lesser amplitude of vibrations (blue).
 
 ```{r}
 #| label: fig-holographic_bloch_collapsed
@@ -123,7 +121,7 @@ This figure (see @fig-holographic_bloch_collapsed) directly visualizes the colla
 #| warning: false
 #| code-fold: true
 #| fig-cap: "Holographic Vibrational Field with Collapsed Qubit State (Cube)"
-#| out-width: "100%"
+
 library(plotly)
 
 # Generate base Bloch sphere coordinates
@@ -210,13 +208,13 @@ fig
 
 The RTC, as visualized through the Bloch sphere models, offers a compelling approach to the hard problem of consciousness, which is fundamentally about explaining how physical processes give rise to subjective experience.
 
-*   **Qualia and the VHF**: RTC locates the basis for qualia directly within the Vibrational Holographic Field (VHF) and its inherent internal order. The dynamic activity and structure of the VHF are not merely physical phenomena, but are intrinsically linked to potential conscious experiences (Hunt & Schooler, 2019). The modulations and oscillations within the sphere visualized in @fig-holographic_bloch can be interpreted as encoding a range of potential qualia. Thus, qualia aren't merely emergent but are inherent aspects of the VHF itself.
+-   **Qualia and the VHF**: RTC locates the basis for qualia directly within the Vibrational Holographic Field (VHF) and its inherent internal order. The dynamic activity and structure of the VHF are not merely physical phenomena, but are intrinsically linked to potential conscious experiences (Hunt & Schooler, 2019). The modulations and oscillations within the sphere visualized in @fig-holographic_bloch can be interpreted as encoding a range of potential qualia. Thus, qualia aren't merely emergent but are inherent aspects of the VHF itself.
 
-*   **The Explanatory Gap and the Collapse of Perception**: The traditional "explanatory gap" refers to the difficulty in logically deducing subjective experience from objective physical facts. RTC addresses this gap by emphasizing the role of *perception* in transforming the VHF's dynamic vibrational patterns into stable, consciously accessible forms.  Perception collapses these dynamic resonance patterns into static images—immediate and localized representations of reality. This process is visualized in @fig-holographic_bloch_collapsed, where the cube symbolizes a collapsed quantum state – a definite perceptual object emerging from a field of possibilities. Thus, subjective experience arises from the collapsing of the vibratory field.
+-   **The Explanatory Gap and the Collapse of Perception**: The traditional "explanatory gap" refers to the difficulty in logically deducing subjective experience from objective physical facts. RTC addresses this gap by emphasizing the role of *perception* in transforming the VHF's dynamic vibrational patterns into stable, consciously accessible forms. Perception collapses these dynamic resonance patterns into static images—immediate and localized representations of reality. This process is visualized in @fig-holographic_bloch_collapsed, where the cube symbolizes a collapsed quantum state – a definite perceptual object emerging from a field of possibilities. Thus, subjective experience arises from the collapsing of the vibratory field.
 
-*   **The Role of Experience in Creating Integration**: The experience is understood as to the continuous integration of a cohesive awareness. It may be related to the brain's ability to create a "global workspace" (Baars, 2005). The integration of this internal order suggests a connection that brings about that specific experience. The integration of those vibratory states, therefore, is how we experience existence.
+-   **The Role of Experience in Creating Integration**: The experience is understood as to the continuous integration of a cohesive awareness. It may be related to the brain's ability to create a "global workspace" (Baars, 2005). The integration of this internal order suggests a connection that brings about that specific experience. The integration of those vibratory states, therefore, is how we experience existence.
 
-*   **Transcending Materialism**: RTC challenges purely materialistic views by suggesting that consciousness isn't simply an emergent epiphenomenon of neural processing, but that consciousness has a fundamental place in the cosmos, thus providing a dualistic view of mind and consciousness: the material and the vibratory aspect.
+-   **Transcending Materialism**: RTC challenges purely materialistic views by suggesting that consciousness isn't simply an emergent epiphenomenon of neural processing, but that consciousness has a fundamental place in the cosmos, thus providing a dualistic view of mind and consciousness: the material and the vibratory aspect.
 
 ## Conclusion
 
@@ -230,11 +228,11 @@ Baars, B. J. (2005). Global workspace theory of consciousness: Toward a cognitiv
 
 Chalmers, D. J. (1995). Facing up to the problem of consciousness. *Journal of Consciousness Studies*, *2*(3), 200-219.
 
-Hameroff, S., & Penrose, R. (2014). Consciousness in the universe: A review of the ‘Orch OR’ theory. *Physics of Life Reviews*, *11*(1), 39–78. [https://doi.org/10.1016/j.plrev.2013.08.002](https://doi.org/10.1016/j.plrev.2013.08.002)
+Hameroff, S., & Penrose, R. (2014). Consciousness in the universe: A review of the ‘Orch OR’ theory. *Physics of Life Reviews*, *11*(1), 39–78. <https://doi.org/10.1016/j.plrev.2013.08.002>
 
 Hunt, T., & Schooler, J. (2019). The easy part of the hard problem: A resonance theory of consciousness. *Journal of Consciousness Studies*, *26*(1-2), 8-51.
 
-McFadden, J. (2020). Integrating information in the brain's EM field: The cemi field theory of consciousness. *Neuroscience of Consciousness*, *2020*(1), niaa016. [https://doi.org/10.1093/nc/niaa016](https://doi.org/10.1093/nc/niaa016)
+McFadden, J. (2020). Integrating information in the brain's EM field: The cemi field theory of consciousness. *Neuroscience of Consciousness*, *2020*(1), niaa016. <https://doi.org/10.1093/nc/niaa016>
 
 Northoff, G. (2016). *Minding the brain: A guide to neuroscience and the mind*. Springer.
 
